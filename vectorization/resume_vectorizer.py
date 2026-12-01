@@ -47,7 +47,7 @@ def build_section_texts(resume):
     education_texts = []
     for ed in resume.get("education") or []:
         d, f = clean(ed.get("degree")), clean(ed.get("field"))
-        text = f"{d} in {f}" if d and f else (d or f)
+        text = clean(ed.get("text")) or (f"{d} in {f}" if d and f else (d or f))
         if text:
             education_texts.append(text)
 
@@ -92,3 +92,17 @@ def vectorize_resume(resume):
         # several entries (e.g. 3 jobs) -> average into ONE vector, then re-normalize
         result[name] = vecs[0] if len(vecs) == 1 else to_unit_length(vecs.mean(axis=0))
     return result
+
+def internship_as_resume(internship):
+    """
+    Reshape a normalized internship into the resume shape, so build_section_texts() writes its
+    text in EXACTLY the same format as a resume. Same format + same model = comparable vectors.
+    """
+    skills = internship.get("skills") or []
+    title = clean(internship.get("title"))
+    experience = [{"title": title, "skills": skills}] if (title or skills) else []
+    return {"skills": skills, "experience": experience, "education": internship.get("education") or []}
+
+def vectorize_internship(internship):
+    """Normalized internship dict -> {section: vector}; sections: skills, titles, experience, overall."""
+    return vectorize_resume(internship_as_resume(internship))
