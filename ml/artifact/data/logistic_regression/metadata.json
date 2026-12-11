@@ -1,0 +1,53 @@
+{
+  "categories": [
+    "software_engineering",
+    "machine_learning_ai",
+    "data_science_analytics",
+    "cybersecurity",
+    "electrical_engineering",
+    "mechanical_engineering",
+    "biomedical_engineering",
+    "information_technology_systems",
+    "computer_engineering"
+  ],
+  "configuration": {
+    "reject_zero_training_rows": false,
+    "settings": {
+      "consecutive_checks": 2,
+      "l2_strength": 0.001,
+      "learning_rate": 0.1,
+      "max_iter": 50000,
+      "random_state": 69,
+      "tol": 1e-06
+    },
+    "threshold_fallback": 0.5,
+    "thresholds": [
+      0.22975874278945893,
+      0.22725835041389209,
+      0.2249228312068587,
+      0.018896396571297183,
+      0.2324948204437304,
+      0.12507896394001777,
+      0.10922752675634592,
+      0.05826473250043008,
+      0.18739532834250744
+    ]
+  },
+  "created_at": "2026-12-01T02:23:43.271071+00:00",
+  "dataset_fingerprint": "87b69eb6186c1a2b133eda5a90c0572fa7575d016ca59b1dc4dacf40248c6817",
+  "experiment_id": "phase9-stage5-20261130",
+  "feature_count": 850,
+  "held_out_access": "prohibited",
+  "model_format": "project-native joblib state envelope",
+  "model_format_version": 1,
+  "model_id": "logistic_regression",
+  "schema_version": 1,
+  "training_partition": "prepared X_train/y_train only",
+  "training_record_count": 348,
+  "vectorizer": {
+    "must_not_refit": true,
+    "preprocessing_mode": "title_only",
+    "relative_path": "artifacts/prepared_dataset/vectorizer.joblib",
+    "sha256": "bf48b652da391019a34e7efcb32d549f1559d40e4bc0072b23fcbdc4622cbc2d"
+  }
+}
