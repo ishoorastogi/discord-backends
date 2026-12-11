@@ -1,0 +1,25 @@
+{
+  "categories": [
+    "software_engineering",
+    "machine_learning_ai",
+    "data_science_analytics",
+    "cybersecurity",
+    "electrical_engineering",
+    "mechanical_engineering",
+    "biomedical_engineering",
+    "information_technology_systems",
+    "computer_engineering"
+  ],
+  "source": "/Users/ishan/Desktop/ml/ml-homework/final_project/artifacts/experiments/runs/phase9-stage3-20261130/thresholds/logistic_regression-ed8053d46c6f6acd/optimized_per_category.json",
+  "thresholds": [
+    0.22975874278945893,
+    0.22725835041389209,
+    0.2249228312068587,
+    0.018896396571297183,
+    0.2324948204437304,
+    0.12507896394001777,
+    0.10922752675634592,
+    0.05826473250043008,
+    0.18739532834250744
+  ]
+}

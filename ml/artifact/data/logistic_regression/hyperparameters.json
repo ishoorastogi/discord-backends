@@ -1,0 +1,24 @@
+{
+  "model_id": "logistic_regression",
+  "reject_zero_training_rows": false,
+  "settings": {
+    "consecutive_checks": 2,
+    "l2_strength": 0.001,
+    "learning_rate": 0.1,
+    "max_iter": 50000,
+    "random_state": 69,
+    "tol": 1e-06
+  },
+  "threshold_fallback": 0.5,
+  "thresholds": [
+    0.22975874278945893,
+    0.22725835041389209,
+    0.2249228312068587,
+    0.018896396571297183,
+    0.2324948204437304,
+    0.12507896394001777,
+    0.10922752675634592,
+    0.05826473250043008,
+    0.18739532834250744
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_fingerprint": "87b69eb6186c1a2b133eda5a90c0572fa7575d016ca59b1dc4dacf40248c6817",
+  "held_out_access": "prohibited",
+  "seed_resolution": {
+    "actual_persisted_seed": 69,
+    "reported_seed": 69,
+    "resolution": "actual persisted candidate defaults control"
+  },
+  "selection_approval": "artifacts/experiments/runs/phase9-stage5-20261130/selection_approval.json",
+  "source_stage3": "phase9-stage3-20261130:logistic_regression-ed8053d46c6f6acd",
+  "source_stage4": "phase9-stage4-20261130/recommended_configurations.json",
+  "threshold_source": "/Users/ishan/Desktop/ml/ml-homework/final_project/artifacts/experiments/runs/phase9-stage3-20261130/thresholds/logistic_regression-ed8053d46c6f6acd/optimized_per_category.json",
+  "threshold_source_sha256": "903ff49b393f727a4c936c59eb87661c12089d480b5971f233df9ea31b14ed65",
+  "training_partition": "348 training records"
+}
