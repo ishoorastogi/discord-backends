@@ -1,8 +1,10 @@
 """Normalized resume JSON -> one unit-length vector per section (MiniLM)."""
 import re
+from threading import Lock
 import numpy as np
 
 MODEL_NAME = "all-MiniLM-L6-v2"
+EMBEDDING_DIM = 384
 
 
 class EmptyResumeError(Exception):
@@ -47,7 +49,7 @@ def build_section_texts(resume):
     education_texts = []
     for ed in resume.get("education") or []:
         d, f = clean(ed.get("degree")), clean(ed.get("field"))
-        text = f"{d} in {f}" if d and f else (d or f)
+        text = clean(ed.get("text")) or (f"{d} in {f}" if d and f else (d or f))
         if text:
             education_texts.append(text)
 
@@ -67,14 +69,16 @@ def build_section_texts(resume):
 
 
 _model = None   # loaded once, reused
+_model_lock = Lock()
 
 
 def get_model():
     global _model
-    if _model is None:
-        from sentence_transformers import SentenceTransformer
-        _model = SentenceTransformer(MODEL_NAME)
-    return _model
+    with _model_lock:
+        if _model is None:
+            from sentence_transformers import SentenceTransformer
+            _model = SentenceTransformer(MODEL_NAME)
+        return _model
 
 
 def to_unit_length(vec):
@@ -87,7 +91,7 @@ def embed_texts(texts):
     return np.asarray(get_model().encode(texts, normalize_embeddings=True), dtype=np.float32)
 
 
-def vectorize_resume(resume):
+def _compute_vectors(resume):
     """Return 384-number unit vectors keyed by Resume vector field."""
     section_texts = build_section_texts(resume)
     if not section_texts:
@@ -98,3 +102,33 @@ def vectorize_resume(resume):
         # several entries (e.g. 3 jobs) -> average into ONE vector, then re-normalize
         result[name] = vecs[0] if len(vecs) == 1 else to_unit_length(vecs.mean(axis=0))
     return result
+
+
+def internship_as_resume(internship):
+    """Use the same input shape and section text as resume embeddings."""
+    skills = internship.get("skills") or []
+    title = clean(internship.get("title"))
+    experience = [{"title": title, "skills": skills}] if (title or skills) else []
+    return {"skills": skills, "experience": experience, "education": internship.get("education") or []}
+
+
+def _store_vectors(data, vectors):
+    for vector in vectors.values():
+        if (vector.dtype != np.float32 or vector.shape != (EMBEDDING_DIM,)
+                or not np.isfinite(vector).all()
+                or not np.isclose(np.linalg.norm(vector), 1.0, atol=1e-5)):
+            raise ValueError("Expected a finite 384-dimensional float32 unit embedding")
+    data["vectors"] = {
+        "model": MODEL_NAME,
+        "sections": {name.removesuffix("_vector"): vector.tolist() for name, vector in vectors.items()},
+    }
+
+
+def vectorize_resume(resume):
+    """Add JSON-compatible vectors to a normalized resume in place."""
+    _store_vectors(resume, _compute_vectors(resume))
+
+
+def vectorize_internship(posting):
+    """Add JSON-compatible vectors to a normalized internship in place."""
+    _store_vectors(posting, _compute_vectors(internship_as_resume(posting)))

@@ -65,7 +65,11 @@ def make_pdf(path: Path) -> None:
 
 def run(args) -> int:
     branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=ROOT, text=True).strip()
-    if branch not in {'feature/resume-pipeline-integration', 'feature/addu-resume-integration'}:
+    if branch not in {
+        'feature/resume-pipeline-integration',
+        'feature/addu-resume-integration',
+        'feature/resume-internship-function-integration',
+    }:
         raise RuntimeError(f'Wrong branch: {branch}; no branches will be switched')
     needed = ['numpy', 'pypdf', 'dotenv']
     if not args.mock_model:

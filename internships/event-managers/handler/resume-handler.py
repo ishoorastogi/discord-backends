@@ -6,7 +6,7 @@ from importlib import import_module
 from exceptions import ResumeParserError
 from extraction import EmptyResumeTextError, extract_resume_data
 from models import Resume
-from model_resources import get_normalizer
+from model_resources import use_normalizer
 from resume_parser import parse_resume_base64
 from shared.event_queue import enqueue
 from shared.logs.log_config import get_logger
@@ -112,15 +112,10 @@ def handle_normalization(event: dict, *, resume_queue, esco_csv=None, esco_cache
     try:
         from normalization.normalize_resume import normalize_resume
         from normalization_adapter import normalization_input
-        normalizer = get_normalizer(esco_csv, esco_cache_dir)
-        try:
-            normalized = normalize_resume(normalization_input(data["resume"]), normalizer)
-        finally:
-            # Source modules retain diagnostic histories; don't accumulate resume
-            # contents indefinitely in a long-running service.
-            normalizer.log.clear()
-            if normalizer.extractor is not None:
-                normalizer.extractor.log.clear()
+        normalized = normalization_input(data["resume"])
+        with use_normalizer(esco_csv, esco_cache_dir) as normalizer:
+            normalize_resume(normalized, normalizer)
+        normalized.pop("normalized")
     except Exception as error:
         logger.warning("Resume normalization failed: discord_id=%s exception_type=%s",
                        data["discord_id"], type(error).__name__)
@@ -139,16 +134,21 @@ def handle_vectorization(event: dict, *, writer_queue):
     try:
         import numpy as np
         from vectorization.resume_vectorizer import vectorize_resume
-        vectors = vectorize_resume(data["normalized_resume"])
-        if "overall_vector" not in vectors:
+        vector_input = data["normalized_resume"].copy()
+        vectorize_resume(vector_input)
+        sections = vector_input["vectors"]["sections"]
+        if "overall" not in sections:
             raise ValueError("Missing resume vectors")
-        for column, vector in vectors.items():
+        vector_lists = {}
+        for section, values in sections.items():
+            column = f"{section}_vector"
+            vector = np.asarray(values, dtype=np.float32)
             if (column not in resume_queries.VECTOR_COLUMNS
-                    or not isinstance(vector, np.ndarray) or vector.shape != (resume_queries.RESUME_DIM,)
-                    or vector.dtype != np.float32 or not np.isfinite(vector).all()
+                    or vector.shape != (resume_queries.RESUME_DIM,)
+                    or not np.isfinite(vector).all()
                     or not np.isclose(np.linalg.norm(vector), 1.0, atol=1e-5)):
                 raise ValueError("Invalid resume vector")
-        vector_lists = {section: vector.tolist() for section, vector in vectors.items()}
+            vector_lists[column] = vector.tolist()
     except Exception as error:
         logger.warning("Resume vectorization failed: discord_id=%s exception_type=%s",
                        data["discord_id"], type(error).__name__)
