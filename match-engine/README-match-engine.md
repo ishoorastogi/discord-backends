@@ -40,6 +40,41 @@ required; all dependencies are in the standard library.
 - `log_config.py`: shared console logging and optional file logging.
 - `test_tcp_listener.py`: standard-library tests for logging, validation, framing, privacy, and sockets.
 - `test_event_queue.py`: tests for queues, handlers, workers, drain timeouts, privacy, and shutdown configuration.
+- `compare/compare.py`: standard-library cosine-similarity helpers for scoring and ranking resumes against an internship.
+- `compare/test_compare.py`: sample resume and internship objects plus comparison tests.
+
+## Resume matching
+
+From the `match-engine` directory, `cosine_similarity` accepts resume and
+internship dictionaries (or dataclass instances) and returns a term-frequency
+cosine score from `0.0` to `1.0`. `rank_resumes` compares one internship with
+multiple resumes and sorts every result from highest to lowest score.
+`best_match` returns the highest-scoring resume and its score:
+
+```python
+from compare.compare import best_match, rank_resumes
+
+internship = {"title": "Embedded Controls Intern", "required_skills": ["C++", "Python"]}
+resumes = [
+    {"resume_id": "engineering-1", "raw_text": "Engineering student with Python and C++"},
+    {"resume_id": "marketing-1", "raw_text": "Marketing student experienced with writing"},
+]
+
+ranked = rank_resumes(internship, resumes)
+resume, score = best_match(internship, resumes)
+print(resume["resume_id"], score)
+```
+
+Run the sample comparison and tests from the `match-engine` directory:
+
+```sh
+python compare/test_compare.py
+```
+
+Non-semantic metadata such as IDs, URLs, dates, and locations is ignored so it
+does not affect the text similarity. An empty resume or internship object gets
+a score of `0.0`; `rank_resumes` and `best_match` raise `ValueError` if the
+resume list is empty.
 
 ## Configuration
 
