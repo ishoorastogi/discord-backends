@@ -26,3 +26,12 @@ Each message can contain up to 1 MiB, excluding its terminating newline.
 Malformed messages are skipped, and oversized messages close the connection.
 When the queue fills up, the server logs a warning and drops the incoming
 vector. The server sends no acknowledgments and does not persist the queue.
+
+The listener uses the shared backend logger under the name `TCP-Match`.
+Set `LOG_LEVEL` to change verbosity or `LOG_FILE` to also write logs to a file.
+
+Run the TCP listener test from the repository root.
+
+```powershell
+py -m unittest discover -s match-engine -t match-engine
+```

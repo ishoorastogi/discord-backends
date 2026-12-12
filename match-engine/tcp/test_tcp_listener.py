@@ -4,7 +4,7 @@ import unittest
 from queue import Queue
 from threading import Thread
 
-from main import VectorTCPServer
+from .tcp_listener import VectorTCPServer
 
 
 class VectorTCPServerTest(unittest.TestCase):
