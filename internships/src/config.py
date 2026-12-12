@@ -30,6 +30,8 @@ class Settings:
     shutdown_timeout: float
     esco_csv: Path | None = None
     esco_cache_dir: Path | None = None
+    match_host: str = "127.0.0.1"
+    match_port: int = 8008
 
 
 def _rewrite_hub_offline_warning(record: logging.LogRecord) -> bool:
@@ -92,6 +94,13 @@ def load_settings() -> Settings:
     esco_csv = _optional_path(connection.get("ESCO_CSV"), "ESCO_CSV", config_path.parent)
     esco_cache_dir = _optional_path(connection.get("ESCO_CACHE_DIR"), "ESCO_CACHE_DIR", config_path.parent)
 
+    match_host = connection.get("Match_Host", "127.0.0.1")
+    if not isinstance(match_host, str) or not match_host.strip():
+        raise ValueError("Match_Host must be a nonempty string in internships/src/config.json")
+    match_port = connection.get("Match_Port", 8008)
+    if type(match_port) is not int or not 1 <= match_port <= 65535:
+        raise ValueError("Match_Port must be an integer between 1 and 65535 in internships/src/config.json")
+
     try:
         max_size = int(os.environ.get("QUEUE_MAX_SIZE", str(QUEUE_MAX_SIZE)))
         if max_size <= 0:
@@ -106,4 +115,7 @@ def load_settings() -> Settings:
     except ValueError:
         raise ValueError("SHUTDOWN_TIMEOUT_SECONDS must be a positive finite number") from None
 
-    return Settings(host, port, max_size, timeout, esco_csv=esco_csv, esco_cache_dir=esco_cache_dir)
+    return Settings(
+        host, port, max_size, timeout, esco_csv=esco_csv, esco_cache_dir=esco_cache_dir,
+        match_host=match_host.strip(), match_port=match_port,
+    )

@@ -77,7 +77,7 @@ class VectorTCPServer(socketserver.ThreadingTCPServer):
 def run() -> int:
     host = os.environ.get("TCP_HOST", "127.0.0.1")
     try:
-        port = int(os.environ.get("TCP_PORT", "9000"))
+        port = int(os.environ.get("TCP_PORT", "8008"))
         queue_size = int(os.environ.get("QUEUE_MAX_SIZE", "1000"))
         if not 1 <= port <= 65535 or queue_size < 1:
             raise ValueError

@@ -6,7 +6,7 @@ Run from the repository root with Python 3.10 or newer.
 py match-engine/main.py
 ```
 
-The server defaults to `127.0.0.1:9000`. Set `TCP_HOST` and `TCP_PORT` to
+The server defaults to `127.0.0.1:8008`. Set `TCP_HOST` and `TCP_PORT` to
 change the bind address. Stop the server with Ctrl+C.
 
 Send one UTF-8 JSON object per line. Every message ends with a newline and
