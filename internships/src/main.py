@@ -77,7 +77,10 @@ def main() -> None:
         esco_csv=settings.esco_csv, esco_cache_dir=settings.esco_cache_dir,
     )
     resume_handler.register_handlers(router, resume_queue=resume_queue, writer_queue=writer_queue, esco_csv=settings.esco_csv, esco_cache_dir=settings.esco_cache_dir)
-    writer_handler.register_handlers(writer_router, db_runtime=db_runtime)
+    router.register("SEND_TO_MATCH_ENGINE", partial(event_queue.enqueue, writer_queue))
+    writer_handler.register_handlers(
+        writer_router, db_runtime=db_runtime, match_host=settings.match_host, match_port=settings.match_port,
+    )
 
     # Register the router with the event queue worker
     registry.register(partial(intake_handler.process_event, router=router))
