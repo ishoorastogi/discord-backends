@@ -4,13 +4,13 @@
 Register in main.py with:  registry.register(embed_event)
 README rule: never log resume/internship text. Only IDs and numbers are logged here."""
 import json
-import logging
 import sys
 from pathlib import Path
 import os
 from discord_client import send_match
 
 import numpy as np
+from shared.logs.log_config import get_logger
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "normalization"))     # these folders aren't packages,
@@ -20,7 +20,7 @@ from normalize_internship import normalize_internship, split_sentences
 from normalize_resume import get_normalizer, normalize_resume, skills_from
 from resume_vectorizer import vectorize_internship, vectorize_resume
 
-log = logging.getLogger("embedding_handler")
+log = get_logger("embedding_handler")
 
 _cache = {}          # one resume is paired with many internships, so embed each object only once
 CACHE_LIMIT = 1000   # crude cap so a long-running server doesn't grow forever
@@ -73,6 +73,8 @@ def _notify_if_match(event, scores):
     })
     if sent:
         _sent.add(pair)
+
+
 def embed_event(event):
     try:
         r = _vectors(event["resume"], "resume")
@@ -81,7 +83,7 @@ def embed_event(event):
         log.info("scored resume=%s internship=%s overall=%.3f sections=%d",
                  event["resume"]["id"], event["internship"]["id"], scores.get("overall", float("nan")), len(scores))
         _notify_if_match(event, scores)
-        finally:
+    finally:
         # The normalizer keeps a log of every text it sees. In a server that runs for days that
         # grows forever and holds resume text in memory, so empty it after each event.
         n = get_normalizer()

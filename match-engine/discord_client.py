@@ -1,10 +1,12 @@
 # Sends match results from the match engine to the Discord bot over TCP (the engine is the client here).
 import json
-import logging
 import os
 import socket
 
-log = logging.getLogger("discord_client")
+from shared.logs.log_config import get_logger
+
+
+log = get_logger("discord_client")
 
 HOST = os.environ.get("DISCORD_HOST", "127.0.0.1")
 PORT = int(os.environ.get("DISCORD_PORT", "9001"))

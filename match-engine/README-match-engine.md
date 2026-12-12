@@ -37,7 +37,7 @@ required; all dependencies are in the standard library.
 - `tcp_listener.py`: message framing, validation, threaded TCP server, enqueueing, and active-client shutdown.
 - `processor.py`: resume and internship processing function, called through the registered adapter; currently logs receipt only.
 - `event_queue.py`: bounded queue helper, handler registry, worker, drain and stop helpers.
-- `log_config.py`: shared console logging and optional file logging.
+- `shared/logs/log_config.py`: repository-wide console logging and optional file logging.
 - `test_tcp_listener.py`: standard-library tests for logging, validation, framing, privacy, and sockets.
 - `test_event_queue.py`: tests for queues, handlers, workers, drain timeouts, privacy, and shutdown configuration.
 
@@ -57,7 +57,7 @@ shell or pass them with the command. `.env.example` lists example values.
 
 Invalid `TCP_PORT`, `QUEUE_MAX_SIZE`, or `SHUTDOWN_TIMEOUT_SECONDS` values exit
 with status 2 and no traceback. `main.py` reads those variables and `TCP_HOST`;
-it configures logging first through `log_config.py`, which reads `LOG_LEVEL` and
+it configures logging first through `shared/logs/log_config.py`, which reads `LOG_LEVEL` and
 `LOG_FILE`. An unavailable log file also exits with status 2.
 
 ## Queue and overload behavior
