@@ -81,8 +81,8 @@ def embed_texts(texts):
     return np.asarray(get_model().encode(texts, normalize_embeddings=True), dtype=np.float32)
 
 
-def vectorize_resume(resume):
-    """Normalized resume dict -> {section: 384-number unit vector}."""
+def _compute_vectors(resume):
+    """Resume-shaped dict -> {section: 384-number unit vector}. Returns, does not edit."""
     section_texts = build_section_texts(resume)
     if not section_texts:
         raise EmptyResumeError("Resume has no usable text.")
@@ -103,6 +103,17 @@ def internship_as_resume(internship):
     experience = [{"title": title, "skills": skills}] if (title or skills) else []
     return {"skills": skills, "experience": experience, "education": internship.get("education") or []}
 
+def _store(obj, vecs):
+    """Put the vectors on the object as plain lists, so it can still go through JSON or a queue."""
+    obj["vectors"] = {"model": MODEL_NAME,
+                      "sections": {name: v.tolist() for name, v in vecs.items()}}
+
+
+def vectorize_resume(resume):
+    """Void. Adds resume["vectors"]. The resume must already be normalized."""
+    _store(resume, _compute_vectors(resume))
+
+
 def vectorize_internship(internship):
-    """Normalized internship dict -> {section: vector}; sections: skills, titles, experience, overall."""
-    return vectorize_resume(internship_as_resume(internship))
+    """Void. Adds internship["vectors"]. The internship must already be normalized."""
+    _store(internship, _compute_vectors(internship_as_resume(internship)))

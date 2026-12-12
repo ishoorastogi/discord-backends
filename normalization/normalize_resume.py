@@ -60,7 +60,7 @@ def skills_from(normalizer, items, sentences):
     return dedupe([to_esco[r.name] if r.source == "dictionary" else r.name for r in kept])
 
 
-def normalize_resume(resume, normalizer):
+def _normalized_fields(resume, normalizer):
     out = {}
     for key in ("major", "grad_year"):                            # kept for the later hard filter
         if resume.get(key) is not None:
@@ -87,3 +87,23 @@ def normalize_resume(resume, normalizer):
         for p in resume.get("projects") or []
     ]
     return out
+
+
+_normalizer = None
+
+
+def get_normalizer():
+    """Built once, on the first call, then reused. Loading the models takes seconds."""
+    global _normalizer
+    if _normalizer is None:
+        _normalizer = make_normalizer()
+    return _normalizer
+
+
+def normalize_resume(resume):
+    """Void. Rewrites `resume` (a dict) in place: ESCO-only skills in skills/experience/projects.
+    Other keys (discord_id, name, ...) are left untouched."""
+    if resume.get("normalized"):                 # already done (e.g. a queue retry)
+        return
+    resume.update(_normalized_fields(resume, get_normalizer()))
+    resume["normalized"] = True
