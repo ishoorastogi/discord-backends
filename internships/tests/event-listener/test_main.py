@@ -124,14 +124,14 @@ class MainTests(BaseTest):
                     "data": {
                         "discord_id": discord_id,
                         "resume": resume_handler.Resume("sample"),
-                        "normalized_resume": {},
+                        "normalized_resume": {"skills": ["python"]},
                     },
                 })
 
         self.server.serve_forever.side_effect = serve
         with (
             patch.object(writer_handler, "logger", main.get_logger("main")),
-            patch.object(vectorizer, "vectorize_resume", return_value={"overall_vector": vector}),
+            patch.object(vectorizer, "embed_texts", side_effect=lambda texts: np.tile(vector, (len(texts), 1))),
             patch.object(connection, "_pool", None),
             patch.object(connection, "_pool_init_lock", None),
             patch.object(connection.asyncpg, "create_pool", create_pool),
@@ -171,21 +171,46 @@ class MainTests(BaseTest):
         db_runtime.run.assert_not_called()
 
     def test_internship_submission_uses_worker_and_shutdown_drains_queue(self):
-        self.serve_events({
+        event = {
             "event": "INTERNSHIP_SUBMIT",
             "request_id": "internship-test",
             "data": {"internship": {
                 "id": "i1", "title": "Intern", "company": "Example",
-                "description": "PRIVATE_INTERNSHIP_DESCRIPTION",
+                "description": "Description: PRIVATE_INTERNSHIP_DESCRIPTION\nRequired skills: JS, SQL\nEducation: bachelor degree",
+                "url": "https://example.com/internship",
             }},
-        })
-        main.main()
+        }
+        self.serve_events(event, {**event, "request_id": "internship-test-2", "source": "test"})
+        completion_results = import_module("completion_results")
+        vectorizer = import_module("vectorization.resume_vectorizer")
+        embedding = np.zeros(384, dtype=np.float32)
+        embedding[0] = 1
+        with (
+            patch.object(completion_results, "_result_queue", None),
+            patch.object(vectorizer, "embed_texts", side_effect=lambda texts: np.tile(embedding, (len(texts), 1))) as embed,
+        ):
+            main.main()
+            results = completion_results.get_result_queue()
+            for submitted in (event, {**event, "request_id": "internship-test-2", "source": "test"}):
+                result = results.get_nowait()
+                self.assertEqual(result["event"], "INTERNSHIP_COMPLETED")
+                self.assertEqual(result["request_id"], submitted["request_id"])
+                self.assertEqual(result.get("source"), submitted.get("source"))
+                self.assertEqual(result["data"]["internship_posting"], event["data"]["internship"])
+                self.assertEqual(result["data"]["normalized_internship"]["skills"], ["javascript", "sql"])
+                self.assertEqual(result["data"]["embedding"], embedding.tolist())
+                results.task_done()
+            self.assertTrue(results.empty())
+        overall_text = embed.call_args.args[0][0]
+        self.assertIn("Skills: javascript, sql", overall_text)
+        self.assertIn("bachelor degree", overall_text)
         output = self.output.getvalue()
         self.assertIn("Internship submission queued for processing", output)
         self.assertIn("Internship posting prepared for populate", output)
         self.assertIn("Internship populate function activated", output)
         self.assertIn("Handling INTERNSHIP_EXTRACTION event", output)
         self.assertIn("Handling INTERNSHIP_NORMALIZATION event", output)
+        self.assertIn("Handling INTERNSHIP_VECTORIZATION event", output)
         self.assertIn("internship queue workers stopped: stopped=1 alive=0", output)
         self.assertIn("drain completed: remaining=0", output)
         self.assertNotIn("PRIVATE_INTERNSHIP_DESCRIPTION", output)

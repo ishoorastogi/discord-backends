@@ -2,8 +2,8 @@
 
 Run: python3 internships/test-scripts/internship_upload.py [posting.json]
 Without a file, uses test-data/internships.json (five postings). Stop any existing backend first.
-Success verifies intake, parsing, populate, scraping (if needed), and extraction;
-it does not assert database storage or completion of deferred stages.
+Success verifies intake, parsing, populate, scraping (if needed), and extraction
+through the normalization handoff. Completion results stay in the backend process.
 """
 
 import argparse
@@ -28,15 +28,15 @@ SERVICE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_POSTINGS = Path(__file__).resolve().parent / "test-data/internships.json"
 
 
-def wait_for_stages(process, output, timeout, *, full_pipeline=False):
+def wait_for_stages(process, output, timeout):
     """Workers may emit stage logs before their producer logs acceptance."""
     pending = {
         "Internship submission queued for processing",
         "Internship posting prepared for populate",
         "Internship populate function activated",
+        "Handling INTERNSHIP_EXTRACTION event",
+        "Handling INTERNSHIP_NORMALIZATION event",
     }
-    if full_pipeline:
-        pending.update({"Handling INTERNSHIP_EXTRACTION event", "Handling INTERNSHIP_NORMALIZATION event"})
     deadline = time.monotonic() + timeout
     while pending:
         remaining = deadline - time.monotonic()
@@ -91,7 +91,7 @@ def run_test(internships, timeout):
         failures = []
         for internship in internships:
             event = {
-                "event": "INTERNSHIP_SUBMIT",
+                "event": "INTERNSHIP_UPLOAD",
                 "request_id": str(uuid4()),
                 "data": {"internship": internship},
             }
@@ -107,7 +107,7 @@ def run_test(internships, timeout):
             print(f"PASS: upload acknowledged for internship {internship['id']}", flush=True)
             # Submit sequentially so each activation belongs to this posting.
             try:
-                wait_for_stages(process, output, timeout, full_pipeline=True)
+                wait_for_stages(process, output, timeout)
             except RuntimeError as error:
                 failures.append(internship["id"])
                 print(f"FAIL: internship {internship['id']}: {error}", flush=True)

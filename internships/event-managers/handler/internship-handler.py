@@ -1,11 +1,4 @@
-"""Internship events: parse, populate, extract, and hand off to normalization.
-
-Populate builds the shared Internship from supplied raw_string or description.
-Feed-only postings are scraped before extraction.
-Normalization and vectorization remain placeholders.
-"""
-
-#internship intake
+"""Process internship postings from intake through vectorization."""
 
 from functools import partial
 from importlib import import_module
@@ -26,13 +19,13 @@ scrape_job_page = import_module(
 ).scrape_job_page
 
 
-def register_handlers(router, *, internship_queue):
+def register_handlers(router, *, internship_queue, writer_queue, esco_csv=None, esco_cache_dir=None):
     router.register("INTERNSHIP_POPULATE", partial(handle_populate, internship_queue=internship_queue))
     router.register("INTERNSHIP_SCRAPE", partial(handle_scrape, internship_queue=internship_queue))
     router.register("INTERNSHIP_PARSE", partial(handle_parse, internship_queue=internship_queue))
     router.register("INTERNSHIP_EXTRACTION", partial(handle_extraction, internship_queue=internship_queue))
-    router.register("INTERNSHIP_NORMALIZATION", partial(handle_normalization, internship_queue=internship_queue))
-    router.register("INTERNSHIP_VECTORIZATION", partial(handle_vectorization, internship_queue=internship_queue))
+    router.register("INTERNSHIP_NORMALIZATION", partial(handle_normalization, internship_queue=internship_queue, esco_csv=esco_csv, esco_cache_dir=esco_cache_dir))
+    router.register("INTERNSHIP_VECTORIZATION", partial(handle_vectorization, writer_queue=writer_queue))
 
 
 def handle_parse(event: dict, *, internship_queue) -> None:
@@ -87,14 +80,74 @@ def handle_extraction(event: dict, *, internship_queue) -> None:
         logger.info("Moving to INTERNSHIP_NORMALIZATION stage")
 
 
-def handle_normalization(event: dict, *, internship_queue) -> None:
-    logger.info("Handling INTERNSHIP_NORMALIZATION event; normalization is not implemented")
-    # TODO: Implement internship normalization.
+def handle_normalization(event: dict, *, internship_queue, esco_csv=None, esco_cache_dir=None) -> None:
+    logger.info("Handling INTERNSHIP_NORMALIZATION event")
+    data = event.get("data")
+    internship = data.get("internship") if isinstance(data, dict) else None
+    if not isinstance(internship, Internship):
+        logger.warning("Invalid internship normalization payload")
+        return
+
+    from model_resources import use_normalizer
+    from normalization.normalize_internship import normalize_internship
+
+    posting = {
+        "id": internship.job_id,
+        "title": internship.title,
+        "company": internship.company,
+        "location": internship.location,
+        "role_type": internship.employment_type,
+        "url": internship.application_url,
+        "description": internship.job_description or internship.raw_string,
+        "requirements": [item for item in (
+            internship.qualifications, internship.education_requirements, internship.experience_requirements,
+        ) if item],
+        "skills": (internship.required_skills or []) + (internship.preferred_skills or []),
+    }
+    with use_normalizer(esco_csv, esco_cache_dir) as normalizer:
+        normalize_internship(posting, normalizer)
+    normalized = {
+        key: value for key, value in posting.items()
+        if key not in {"description", "requirements", "normalized"} and value is not None
+    }
+    enqueue(internship_queue, {
+        **event,
+        "event": "INTERNSHIP_VECTORIZATION",
+        "data": {**data, "normalized_internship": normalized},
+    })
 
 
-def handle_vectorization(event: dict, *, internship_queue) -> None:
-    logger.info("Handling INTERNSHIP_VECTORIZATION event; vectorization is not implemented")
-    # TODO: Implement internship vectorization.
+def handle_vectorization(event: dict, *, writer_queue) -> None:
+    logger.info("Handling INTERNSHIP_VECTORIZATION event")
+    data = event.get("data")
+    normalized = data.get("normalized_internship") if isinstance(data, dict) else None
+    if not isinstance(normalized, dict) or not isinstance(data.get("internship"), Internship):
+        logger.warning("Invalid internship vectorization payload")
+        return
+
+    from vectorization.resume_vectorizer import vectorize_internship
+
+    request_id = event.get("request_id")
+    vector_input = normalized.copy()
+    try:
+        vectorize_internship(vector_input)
+        embedding = vector_input["vectors"]["sections"]["overall"]
+    except Exception as error:
+        logger.warning(
+            "Internship vectorization failed: request_id=%s exception_type=%s",
+            request_id, type(error).__name__,
+        )
+        return
+
+    completed = {
+        **event,
+        "event": "INTERNSHIP_COMPLETED",
+        "data": {**data, "embedding": embedding},
+    }
+    if not enqueue(writer_queue, completed):
+        logger.warning("Internship completion queue full: request_id=%s", request_id)
+        return
+    logger.info("Internship completion queued: request_id=%s", request_id)
 
 
 def handle_populate(event: dict, *, internship_queue) -> None:

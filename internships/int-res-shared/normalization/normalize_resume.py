@@ -1,5 +1,8 @@
 """Resume JSON -> same shape, but every skill is an official ESCO name. Unrecognised words are dropped."""
+from contextlib import nullcontext
 import re
+
+from model_resources import get_normalizer, use_normalizer
 
 from . import esco_skills
 from .skill_normalizer import SkillNormalizer
@@ -63,7 +66,7 @@ def skills_from(normalizer, items, sentences):
     return dedupe([to_esco[r.name] if r.source == "dictionary" else r.name for r in kept])
 
 
-def normalize_resume(resume, normalizer):
+def _normalized_fields(resume, normalizer):
     out = {}
     for key in ("major", "grad_year"):                            # kept for the later hard filter
         if resume.get(key) is not None:
@@ -90,3 +93,13 @@ def normalize_resume(resume, normalizer):
         for p in resume.get("projects") or []
     ]
     return out
+
+
+def normalize_resume(resume, normalizer=None):
+    """Normalize a resume dictionary in place, preserving unrelated keys."""
+    if resume.get("normalized"):
+        return
+    # Handlers already hold the lock for their configured normalizer.
+    with use_normalizer() if normalizer is None else nullcontext(normalizer) as active:
+        resume.update(_normalized_fields(resume, active))
+    resume["normalized"] = True
