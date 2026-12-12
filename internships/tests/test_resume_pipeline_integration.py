@@ -87,6 +87,20 @@ def test_adapter_and_handoff_preserve_data(offline):
     assert pending.empty()
 
 
+def test_normalization_mutates_once_using_the_existing_cache():
+    from normalization.normalize_resume import get_normalizer, normalize_resume
+
+    resume = {'discord_id': '123', 'skills': ['JS']}
+    assert get_normalizer() is model_resources.get_normalizer()
+    assert normalize_resume(resume) is None
+    assert resume['skills'] == ['javascript']
+    assert resume['discord_id'] == '123'
+    assert resume['normalized'] is True
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(model_resources, 'get_normalizer', Mock(side_effect=AssertionError('already normalized')))
+        assert normalize_resume(resume) is None
+
+
 def test_optional_fields_and_empty_resume(offline):
     original = event(Resume(''))
     pending = queue.Queue()
@@ -140,14 +154,17 @@ def test_normalizer_reused():
 def test_invalid_vectors_not_published(monkeypatch, invalid):
     original = event()
     original['data']['normalized_resume'] = {'skills': ['python']}
-    monkeypatch.setattr(vectorizer, 'vectorize_resume', lambda data: {'overall_vector': invalid} if invalid is not None else {})
+    def vectorize(data):
+        data['vectors'] = {'sections': {'overall': invalid.tolist()} if invalid is not None else {}}
+
+    monkeypatch.setattr(vectorizer, 'vectorize_resume', vectorize)
     writer_queue = queue.Queue()
     handler.handle_vectorization(original, writer_queue=writer_queue)
     assert writer_queue.empty()
     assert original['data']['resume'].overall_vector is None
 
 
-def test_vectorizer_receives_original_normalized_dict(monkeypatch):
+def test_vectorization_failure_preserves_normalized_event_data(monkeypatch):
     original = event()
     normalized = {'skills': ['python']}
     original['data']['normalized_resume'] = normalized
@@ -155,7 +172,8 @@ def test_vectorizer_receives_original_normalized_dict(monkeypatch):
     monkeypatch.setattr(vectorizer, 'vectorize_resume', mock)
     writer_queue = queue.Queue()
     handler.handle_vectorization(original, writer_queue=writer_queue)
-    assert mock.call_args.args[0] is normalized
+    assert mock.call_args.args[0] == normalized == {'skills': ['python']}
+    assert mock.call_args.args[0] is not normalized
     assert writer_queue.empty()
 
 
@@ -205,8 +223,9 @@ def test_semantic_layer_remains_available():
     extractor = esco_skills.EscoSkillExtractor(
         skills=[{'label': 'Special skill', 'uri': 'urn:skill'}], cache_dir=None,
         embed_fn=lambda texts: np.ones((len(texts), 1), dtype=np.float32))
-    normalized = normalize_resume({'skills': ['unknown phrase']}, SkillNormalizer(extractor=extractor))
-    assert normalized['skills'] == ['Special skill']
+    resume = {'skills': ['unknown phrase']}
+    assert normalize_resume(resume, SkillNormalizer(extractor=extractor)) is None
+    assert resume['skills'] == ['Special skill']
 
 
 def test_minilm_loaded_once(monkeypatch):
@@ -323,11 +342,15 @@ def test_distinct_vectors_average_and_renormalize(monkeypatch):
             vectors[i, i] = 1
         return vectors
     monkeypatch.setattr(vectorizer, 'embed_texts', embed)
-    vectors = vectorizer.vectorize_resume({'projects': [{'name': 'One'}, {'name': 'Two'}]})
+    resume = {'projects': [{'name': 'One'}, {'name': 'Two'}]}
+    assert vectorizer.vectorize_resume(resume) is None
+    vectors = resume['vectors']
     expected = np.zeros(384, dtype=np.float32)
     expected[:2] = 1 / np.sqrt(2)
-    np.testing.assert_allclose(vectors['projects_vector'], expected, atol=1e-6)
-    assert set(vectors) == {'projects_vector', 'overall_vector'}
+    np.testing.assert_allclose(vectors['sections']['projects'], expected, atol=1e-6)
+    assert set(vectors['sections']) == {'projects', 'overall'}
+    assert vectors['model'] == vectorizer.MODEL_NAME
+    assert json.loads(json.dumps(vectors)) == vectors
     assert vectorizer.build_section_texts({'skills': [], 'education': []}) == {}
 
 

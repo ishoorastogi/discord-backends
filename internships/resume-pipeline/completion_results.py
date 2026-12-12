@@ -1,6 +1,8 @@
 """Process-local result queue helper.
 
-The backend sends completed resumes directly to the writer queue as RESUME_WRITE.
+Internship consumers call get_result_queue() in the backend process and drain
+INTERNSHIP_COMPLETED events with get() and task_done(). Results are not durable.
+The bounded queue can fill if no consumer drains it. Resumes use RESUME_WRITE.
 """
 from threading import Lock
 

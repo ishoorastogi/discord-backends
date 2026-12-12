@@ -15,7 +15,7 @@ resolve_user = import_module("shared.db-utils.resolutions.user_resolve").resolve
 
 def register_handlers(router, *, db_runtime):
     router.register("RESUME_WRITE", partial(handle_resume_write, db_runtime=db_runtime))
-
+    router.register("INTERNSHIP_COMPLETED", partial(handle_internship))
 
 def handle_resume_write(event: dict, *, db_runtime):
     logger.info("Handling RESUME_WRITE event")
@@ -79,3 +79,6 @@ def handle_resume_write(event: dict, *, db_runtime):
     )
 
     return result
+
+def handle_internship(event: dict, *):
+    logger.info("Handling Internship completion event");

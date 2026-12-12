@@ -92,8 +92,18 @@ supplied) → extraction → normalization. Populate creates the shared Internsh
 object and retains the source posting in `data.internship_posting`. Scraping
 fetches the application URL using requests and BeautifulSoup, with a timeout and
 response-size limit. Supplied `raw_string` or `description` skips scraping.
-Extraction enriches the same object. Normalization and vectorization are still
-placeholders; storage is not implemented.
+Extraction enriches the same object. The backend normalizes skills and uses the
+shared MiniLM model to generate a 384-dimensional overall embedding. Successful
+results are retained as `INTERNSHIP_COMPLETED` events in the bounded in-process
+queue returned by `completion_results.get_result_queue()`. Each result carries
+the request metadata, normalized posting, and embedding. A consumer in the
+backend process can retrieve results with `get()` and acknowledge them with
+`task_done()`. The queue is lost when the backend stops and can fill without a
+consumer. When full, the backend logs the request ID and rejects the result.
+
+The TCP smoke script checks extraction and the handoff to normalization.
+The backend integration tests verify that completed embeddings can be retrieved
+from the result queue.
 
 Install dependencies using `./installer.sh`, or install the new scraper dependencies:
 
