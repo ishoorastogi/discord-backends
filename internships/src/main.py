@@ -42,7 +42,6 @@ def main() -> None:
     intake_handler = import_module("intake-handler")
     resume_handler = import_module("resume-handler")
     internship_handler = import_module("internship-handler")
-    completion_results = import_module("completion_results")
     writer_handler = import_module("writer-handler")
     db_runtime_module = import_module("shared.db-utils.runtime")
     event_router = import_module("event_router")
@@ -74,7 +73,7 @@ def main() -> None:
     intake_handler.register_handlers(router, resume_queue=resume_queue, internship_queue=internship_queue)
     internship_handler.register_handlers(
         router, internship_queue=internship_queue,
-        result_queue=completion_results.get_result_queue(max_size),
+        writer_queue=writer_queue,
         esco_csv=settings.esco_csv, esco_cache_dir=settings.esco_cache_dir,
     )
     resume_handler.register_handlers(router, resume_queue=resume_queue, writer_queue=writer_queue, esco_csv=settings.esco_csv, esco_cache_dir=settings.esco_cache_dir)

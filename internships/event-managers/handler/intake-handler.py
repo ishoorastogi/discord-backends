@@ -12,7 +12,6 @@ def register_handlers(router, *, resume_queue, internship_queue):
     router.register("RESUME_UPLOAD", partial(handle_resume_upload, resume_queue=resume_queue))
     internship_upload = partial(handle_internship_upload, internship_queue=internship_queue)
     router.register("INTERNSHIP_UPLOAD", internship_upload)
-    router.register("INTERNSHIP_SUBMIT", internship_upload)
 
 def handle_resume_upload(event: dict, *, resume_queue) -> None:
     data = event.get("data")

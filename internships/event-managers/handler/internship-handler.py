@@ -19,13 +19,13 @@ scrape_job_page = import_module(
 ).scrape_job_page
 
 
-def register_handlers(router, *, internship_queue, result_queue, esco_csv=None, esco_cache_dir=None):
+def register_handlers(router, *, internship_queue, writer_queue, esco_csv=None, esco_cache_dir=None):
     router.register("INTERNSHIP_POPULATE", partial(handle_populate, internship_queue=internship_queue))
     router.register("INTERNSHIP_SCRAPE", partial(handle_scrape, internship_queue=internship_queue))
     router.register("INTERNSHIP_PARSE", partial(handle_parse, internship_queue=internship_queue))
     router.register("INTERNSHIP_EXTRACTION", partial(handle_extraction, internship_queue=internship_queue))
     router.register("INTERNSHIP_NORMALIZATION", partial(handle_normalization, internship_queue=internship_queue, esco_csv=esco_csv, esco_cache_dir=esco_cache_dir))
-    router.register("INTERNSHIP_VECTORIZATION", partial(handle_vectorization, result_queue=result_queue))
+    router.register("INTERNSHIP_VECTORIZATION", partial(handle_vectorization, writer_queue=writer_queue))
 
 
 def handle_parse(event: dict, *, internship_queue) -> None:
@@ -117,7 +117,7 @@ def handle_normalization(event: dict, *, internship_queue, esco_csv=None, esco_c
     })
 
 
-def handle_vectorization(event: dict, *, result_queue) -> None:
+def handle_vectorization(event: dict, *, writer_queue) -> None:
     logger.info("Handling INTERNSHIP_VECTORIZATION event")
     data = event.get("data")
     normalized = data.get("normalized_internship") if isinstance(data, dict) else None
@@ -144,7 +144,7 @@ def handle_vectorization(event: dict, *, result_queue) -> None:
         "event": "INTERNSHIP_COMPLETED",
         "data": {**data, "embedding": embedding},
     }
-    if not enqueue(result_queue, completed):
+    if not enqueue(writer_queue, completed):
         logger.warning("Internship completion queue full: request_id=%s", request_id)
         return
     logger.info("Internship completion queued: request_id=%s", request_id)
