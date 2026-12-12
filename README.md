@@ -39,4 +39,4 @@ Select `.venv/bin/python` as your editor's Python interpreter. The
 
 ## Services
 
-- [Match engine](match-engine/README-match-engine.md): TCP event listener for resume and internship data.
+- [Match engine](match-engine/tcp/README.md): TCP event listener for resume and internship data.
