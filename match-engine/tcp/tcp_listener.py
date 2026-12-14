@@ -72,27 +72,3 @@ class VectorTCPServer(socketserver.ThreadingTCPServer):
     def __init__(self, address: tuple[str, int], vector_queue: Queue[InternshipVector]):
         self.vector_queue = vector_queue
         super().__init__(address, VectorRequestHandler)
-
-
-def run() -> int:
-    host = os.environ.get("TCP_HOST", "127.0.0.1")
-    try:
-        port = int(os.environ.get("TCP_PORT", "9000"))
-        queue_size = int(os.environ.get("QUEUE_MAX_SIZE", "1000"))
-        if not 1 <= port <= 65535 or queue_size < 1:
-            raise ValueError
-    except ValueError:
-        logger.error("TCP_PORT must be 1–65535 and QUEUE_MAX_SIZE must be positive")
-        return 2
-
-    vector_queue: Queue[InternshipVector] = Queue(maxsize=queue_size)
-    try:
-        with VectorTCPServer((host, port), vector_queue) as server:
-            logger.info("Listening for internship vectors on %s:%d", *server.server_address)
-            server.serve_forever()
-    except KeyboardInterrupt:
-        return 0
-    except OSError as error:
-        logger.error("TCP server failed: %s", error)
-        return 1
-    return 0
