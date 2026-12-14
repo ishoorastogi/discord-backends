@@ -1,0 +1,10 @@
+{
+  "id": "acme-backend-intern-2027",
+  "company": "Acme",
+  "title": "Backend Software Engineering Intern",
+  "location": "Austin, TX",
+  "role_type": "internship",
+  "url": "https://example.com/jobs/123",
+  "description": "Build and maintain REST APIs in Python and Flask. Work with SQL databases and deploy services with Docker. Collaborate with a team of engineers.",
+  "requirements": ["Currently pursuing a BS in Computer Science", "Experience with Python", "Familiarity with SQL and Git"]
+}
