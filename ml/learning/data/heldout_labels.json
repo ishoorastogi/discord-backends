@@ -1,0 +1,2152 @@
+{
+  "label_schema_version": 2,
+  "split": "test",
+  "categories": [
+    "software_engineering",
+    "machine_learning_ai",
+    "data_science_analytics",
+    "cybersecurity",
+    "electrical_engineering",
+    "mechanical_engineering",
+    "biomedical_engineering",
+    "information_technology_systems",
+    "computer_engineering"
+  ],
+  "records": {
+    "id:str:bb7c0aac-5534-4988-b2eb-f17b650f5c9c": {
+      "record_key": "id:str:bb7c0aac-5534-4988-b2eb-f17b650f5c9c",
+      "internship_id": "bb7c0aac-5534-4988-b2eb-f17b650f5c9c",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-23T08:52:12.831206+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3a7a0552-99e6-49df-a934-5f5f8e97109b": {
+      "record_key": "id:str:3a7a0552-99e6-49df-a934-5f5f8e97109b",
+      "internship_id": "3a7a0552-99e6-49df-a934-5f5f8e97109b",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:14:46.750854+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:6245b5b1-9a7d-4d30-aabb-19a2cedbde40": {
+      "record_key": "id:str:6245b5b1-9a7d-4d30-aabb-19a2cedbde40",
+      "internship_id": "6245b5b1-9a7d-4d30-aabb-19a2cedbde40",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:15:07.763428+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9d5887c5-a484-493a-a9cd-38e0b51c1ef6": {
+      "record_key": "id:str:9d5887c5-a484-493a-a9cd-38e0b51c1ef6",
+      "internship_id": "9d5887c5-a484-493a-a9cd-38e0b51c1ef6",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:15:42.007459+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:37384e6e-e33d-4d9e-978b-68157cdf4c51": {
+      "record_key": "id:str:37384e6e-e33d-4d9e-978b-68157cdf4c51",
+      "internship_id": "37384e6e-e33d-4d9e-978b-68157cdf4c51",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai"
+      ],
+      "label_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:15:50.649461+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:d87e1816-d063-45ca-a689-0c0488e78b91": {
+      "record_key": "id:str:d87e1816-d063-45ca-a689-0c0488e78b91",
+      "internship_id": "d87e1816-d063-45ca-a689-0c0488e78b91",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:15:55.274314+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:d50e0c94-1355-4bbe-a720-1a1937f238f7": {
+      "record_key": "id:str:d50e0c94-1355-4bbe-a720-1a1937f238f7",
+      "internship_id": "d50e0c94-1355-4bbe-a720-1a1937f238f7",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:15:58.224386+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:b462e075-bb56-4c03-96a0-66b92898fc03": {
+      "record_key": "id:str:b462e075-bb56-4c03-96a0-66b92898fc03",
+      "internship_id": "b462e075-bb56-4c03-96a0-66b92898fc03",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:02.739932+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ffc80c46-0710-4acb-82cc-c1e1d640674c": {
+      "record_key": "id:str:ffc80c46-0710-4acb-82cc-c1e1d640674c",
+      "internship_id": "ffc80c46-0710-4acb-82cc-c1e1d640674c",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:28.724219+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:da61d135-a599-4c02-89dc-afe22196934e": {
+      "record_key": "id:str:da61d135-a599-4c02-89dc-afe22196934e",
+      "internship_id": "da61d135-a599-4c02-89dc-afe22196934e",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:34.587151+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:2e8bb17d-0726-4482-af62-5f868bede92c": {
+      "record_key": "id:str:2e8bb17d-0726-4482-af62-5f868bede92c",
+      "internship_id": "2e8bb17d-0726-4482-af62-5f868bede92c",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:39.118257+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:7d5c4b26-9d58-4de0-b0fe-0ee845b9d45e": {
+      "record_key": "id:str:7d5c4b26-9d58-4de0-b0fe-0ee845b9d45e",
+      "internship_id": "7d5c4b26-9d58-4de0-b0fe-0ee845b9d45e",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "cybersecurity",
+        "information_technology_systems"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:49.319502+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:282eda76-ee60-4f60-abe4-e0db76ac4fdb": {
+      "record_key": "id:str:282eda76-ee60-4f60-abe4-e0db76ac4fdb",
+      "internship_id": "282eda76-ee60-4f60-abe4-e0db76ac4fdb",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:52.003439+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:442f543a-aae1-40c1-bda1-e5d07a00fe43": {
+      "record_key": "id:str:442f543a-aae1-40c1-bda1-e5d07a00fe43",
+      "internship_id": "442f543a-aae1-40c1-bda1-e5d07a00fe43",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:56.545946+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:5b597914-e71c-489d-b3ad-77a3e48f7c58": {
+      "record_key": "id:str:5b597914-e71c-489d-b3ad-77a3e48f7c58",
+      "internship_id": "5b597914-e71c-489d-b3ad-77a3e48f7c58",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:16:59.670115+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:2db508b9-8c94-4578-af5c-2e9050a1fc01": {
+      "record_key": "id:str:2db508b9-8c94-4578-af5c-2e9050a1fc01",
+      "internship_id": "2db508b9-8c94-4578-af5c-2e9050a1fc01",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:17:04.828278+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:d0f85828-c8e8-42fb-a47d-3f46e18db9d1": {
+      "record_key": "id:str:d0f85828-c8e8-42fb-a47d-3f46e18db9d1",
+      "internship_id": "d0f85828-c8e8-42fb-a47d-3f46e18db9d1",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:17:14.506888+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:4dbf8f7e-b82e-4f37-97c6-327eac9a9efd": {
+      "record_key": "id:str:4dbf8f7e-b82e-4f37-97c6-327eac9a9efd",
+      "internship_id": "4dbf8f7e-b82e-4f37-97c6-327eac9a9efd",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:17:43.077595+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ec40080b-e1ed-4756-a8ef-b3c9f2011f41": {
+      "record_key": "id:str:ec40080b-e1ed-4756-a8ef-b3c9f2011f41",
+      "internship_id": "ec40080b-e1ed-4756-a8ef-b3c9f2011f41",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:17:45.870131+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:8b7eafbe-423b-46f9-8bf5-ef164bb2b9bc": {
+      "record_key": "id:str:8b7eafbe-423b-46f9-8bf5-ef164bb2b9bc",
+      "internship_id": "8b7eafbe-423b-46f9-8bf5-ef164bb2b9bc",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "cybersecurity"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:17:50.173144+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ec241207-37cb-48f4-aa65-cf19d960f7a2": {
+      "record_key": "id:str:ec241207-37cb-48f4-aa65-cf19d960f7a2",
+      "internship_id": "ec241207-37cb-48f4-aa65-cf19d960f7a2",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:18:11.264520+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:2e0213a1-7000-4405-b12c-fcc9b0f4ccec": {
+      "record_key": "id:str:2e0213a1-7000-4405-b12c-fcc9b0f4ccec",
+      "internship_id": "2e0213a1-7000-4405-b12c-fcc9b0f4ccec",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:18:58.066137+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:1f8a0413-c78d-4d89-a614-ceba126efdf8": {
+      "record_key": "id:str:1f8a0413-c78d-4d89-a614-ceba126efdf8",
+      "internship_id": "1f8a0413-c78d-4d89-a614-ceba126efdf8",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:01.199786+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9f98eff6-d8a9-41cc-9d73-e31bc31c2617": {
+      "record_key": "id:str:9f98eff6-d8a9-41cc-9d73-e31bc31c2617",
+      "internship_id": "9f98eff6-d8a9-41cc-9d73-e31bc31c2617",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:03.885180+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9d7fba42-9b7a-428c-8e74-6c7727783d75": {
+      "record_key": "id:str:9d7fba42-9b7a-428c-8e74-6c7727783d75",
+      "internship_id": "9d7fba42-9b7a-428c-8e74-6c7727783d75",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:05.384736+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:adc756c8-eec3-41e4-b9a6-a13e34b5768f": {
+      "record_key": "id:str:adc756c8-eec3-41e4-b9a6-a13e34b5768f",
+      "internship_id": "adc756c8-eec3-41e4-b9a6-a13e34b5768f",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:06.151352+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c436ae49-cb5b-447d-9947-7f790cb0c8d9": {
+      "record_key": "id:str:c436ae49-cb5b-447d-9947-7f790cb0c8d9",
+      "internship_id": "c436ae49-cb5b-447d-9947-7f790cb0c8d9",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:07.681233+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:da112e4c-4b18-4df4-9cad-95acdd778d6f": {
+      "record_key": "id:str:da112e4c-4b18-4df4-9cad-95acdd778d6f",
+      "internship_id": "da112e4c-4b18-4df4-9cad-95acdd778d6f",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:09.337888+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:080ae983-f3c6-404a-9df2-ba7e7c54506e": {
+      "record_key": "id:str:080ae983-f3c6-404a-9df2-ba7e7c54506e",
+      "internship_id": "080ae983-f3c6-404a-9df2-ba7e7c54506e",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:12.066535+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:f3437876-fa5c-490c-a81a-74af68437738": {
+      "record_key": "id:str:f3437876-fa5c-490c-a81a-74af68437738",
+      "internship_id": "f3437876-fa5c-490c-a81a-74af68437738",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:13.577937+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3e52a1c6-440c-46b1-8118-2b43ad11f3cc": {
+      "record_key": "id:str:3e52a1c6-440c-46b1-8118-2b43ad11f3cc",
+      "internship_id": "3e52a1c6-440c-46b1-8118-2b43ad11f3cc",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:14.491874+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3d0e6a5a-a1a8-484a-9a12-fd9fcdb36ad4": {
+      "record_key": "id:str:3d0e6a5a-a1a8-484a-9a12-fd9fcdb36ad4",
+      "internship_id": "3d0e6a5a-a1a8-484a-9a12-fd9fcdb36ad4",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:18.047480+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:613293d2-6943-4f9a-ab4a-7bb7883891fc": {
+      "record_key": "id:str:613293d2-6943-4f9a-ab4a-7bb7883891fc",
+      "internship_id": "613293d2-6943-4f9a-ab4a-7bb7883891fc",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:21.406152+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:4cf30745-6f3b-4afc-b4a7-8c156b74804c": {
+      "record_key": "id:str:4cf30745-6f3b-4afc-b4a7-8c156b74804c",
+      "internship_id": "4cf30745-6f3b-4afc-b4a7-8c156b74804c",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:19:23.295668+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:a9abc1d3-27bf-4290-9ab4-f785087a3634": {
+      "record_key": "id:str:a9abc1d3-27bf-4290-9ab4-f785087a3634",
+      "internship_id": "a9abc1d3-27bf-4290-9ab4-f785087a3634",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:20:21.125579+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9bb48f7f-80ad-4eca-8055-cc250ab3295f": {
+      "record_key": "id:str:9bb48f7f-80ad-4eca-8055-cc250ab3295f",
+      "internship_id": "9bb48f7f-80ad-4eca-8055-cc250ab3295f",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:20:25.294407+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:a143b6e7-10b8-4742-83e7-01a55242761c": {
+      "record_key": "id:str:a143b6e7-10b8-4742-83e7-01a55242761c",
+      "internship_id": "a143b6e7-10b8-4742-83e7-01a55242761c",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:20:30.245299+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:339959f8-3cdc-4c3f-bd22-07c25e9b0ab0": {
+      "record_key": "id:str:339959f8-3cdc-4c3f-bd22-07c25e9b0ab0",
+      "internship_id": "339959f8-3cdc-4c3f-bd22-07c25e9b0ab0",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:20:49.506348+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9b075fba-b6f1-48a1-b9e8-5824cbd2e977": {
+      "record_key": "id:str:9b075fba-b6f1-48a1-b9e8-5824cbd2e977",
+      "internship_id": "9b075fba-b6f1-48a1-b9e8-5824cbd2e977",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:07.042889+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:6ee40dfa-8c4e-43ab-a8a5-e92008f5a2c7": {
+      "record_key": "id:str:6ee40dfa-8c4e-43ab-a8a5-e92008f5a2c7",
+      "internship_id": "6ee40dfa-8c4e-43ab-a8a5-e92008f5a2c7",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:12.952538+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:b83f3fb8-0a55-4eed-82f6-9b98a78af0e9": {
+      "record_key": "id:str:b83f3fb8-0a55-4eed-82f6-9b98a78af0e9",
+      "internship_id": "b83f3fb8-0a55-4eed-82f6-9b98a78af0e9",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:18.203834+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9021bf38-e375-42b6-92d9-98a404723624": {
+      "record_key": "id:str:9021bf38-e375-42b6-92d9-98a404723624",
+      "internship_id": "9021bf38-e375-42b6-92d9-98a404723624",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:21.188348+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:bb6a3336-da15-4b50-b989-9e84766d0e86": {
+      "record_key": "id:str:bb6a3336-da15-4b50-b989-9e84766d0e86",
+      "internship_id": "bb6a3336-da15-4b50-b989-9e84766d0e86",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:24.007365+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ba5a942e-be3c-493b-9ef4-bf0dbc07a0ce": {
+      "record_key": "id:str:ba5a942e-be3c-493b-9ef4-bf0dbc07a0ce",
+      "internship_id": "ba5a942e-be3c-493b-9ef4-bf0dbc07a0ce",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:25.988014+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:10a6747a-1b41-4024-955f-6b38e46e5a4d": {
+      "record_key": "id:str:10a6747a-1b41-4024-955f-6b38e46e5a4d",
+      "internship_id": "10a6747a-1b41-4024-955f-6b38e46e5a4d",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:29.107865+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:775d0857-7071-4787-81ca-b936613ab726": {
+      "record_key": "id:str:775d0857-7071-4787-81ca-b936613ab726",
+      "internship_id": "775d0857-7071-4787-81ca-b936613ab726",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:40.477860+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:64732c79-a702-40f1-a8ab-16cc6ee8fda4": {
+      "record_key": "id:str:64732c79-a702-40f1-a8ab-16cc6ee8fda4",
+      "internship_id": "64732c79-a702-40f1-a8ab-16cc6ee8fda4",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:49.753868+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:f5c083c4-8c51-47e5-b0b9-9e74ab87ed5f": {
+      "record_key": "id:str:f5c083c4-8c51-47e5-b0b9-9e74ab87ed5f",
+      "internship_id": "f5c083c4-8c51-47e5-b0b9-9e74ab87ed5f",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:52.870311+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c86990e8-5906-48ea-8deb-30f4e1e7d069": {
+      "record_key": "id:str:c86990e8-5906-48ea-8deb-30f4e1e7d069",
+      "internship_id": "c86990e8-5906-48ea-8deb-30f4e1e7d069",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:55.279316+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:168a65f0-560f-4f1d-bdb8-105eaa141d0f": {
+      "record_key": "id:str:168a65f0-560f-4f1d-bdb8-105eaa141d0f",
+      "internship_id": "168a65f0-560f-4f1d-bdb8-105eaa141d0f",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:22:57.079287+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:64766283-73d2-41e5-a7ca-3183a0b9677c": {
+      "record_key": "id:str:64766283-73d2-41e5-a7ca-3183a0b9677c",
+      "internship_id": "64766283-73d2-41e5-a7ca-3183a0b9677c",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:08.464691+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:dfc7a1cd-bf8f-4cd5-8d69-b87cf833ec72": {
+      "record_key": "id:str:dfc7a1cd-bf8f-4cd5-8d69-b87cf833ec72",
+      "internship_id": "dfc7a1cd-bf8f-4cd5-8d69-b87cf833ec72",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:12.003116+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ed1c0343-bea1-414d-b994-5f703129ea75": {
+      "record_key": "id:str:ed1c0343-bea1-414d-b994-5f703129ea75",
+      "internship_id": "ed1c0343-bea1-414d-b994-5f703129ea75",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:17.057437+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:d30520b3-3e37-4964-8ec5-834602970ba5": {
+      "record_key": "id:str:d30520b3-3e37-4964-8ec5-834602970ba5",
+      "internship_id": "d30520b3-3e37-4964-8ec5-834602970ba5",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:23.643187+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9e2e7d36-c343-4fed-b4da-67a7639a8fc0": {
+      "record_key": "id:str:9e2e7d36-c343-4fed-b4da-67a7639a8fc0",
+      "internship_id": "9e2e7d36-c343-4fed-b4da-67a7639a8fc0",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai"
+      ],
+      "label_vector": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:31.698195+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:1b5bf847-de9c-40e6-848e-cf79836d012b": {
+      "record_key": "id:str:1b5bf847-de9c-40e6-848e-cf79836d012b",
+      "internship_id": "1b5bf847-de9c-40e6-848e-cf79836d012b",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:35.824857+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:4ec7c8e1-4b77-476f-aa6d-5a1c5bfb12ce": {
+      "record_key": "id:str:4ec7c8e1-4b77-476f-aa6d-5a1c5bfb12ce",
+      "internship_id": "4ec7c8e1-4b77-476f-aa6d-5a1c5bfb12ce",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:23:40.113154+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:d55e2c80-cc43-4f0d-b77b-2bb8884e57b0": {
+      "record_key": "id:str:d55e2c80-cc43-4f0d-b77b-2bb8884e57b0",
+      "internship_id": "d55e2c80-cc43-4f0d-b77b-2bb8884e57b0",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:37.760045+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3cec2916-805d-4dcf-80c9-f78e480c4753": {
+      "record_key": "id:str:3cec2916-805d-4dcf-80c9-f78e480c4753",
+      "internship_id": "3cec2916-805d-4dcf-80c9-f78e480c4753",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:40.638694+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:732644b7-8839-4c00-a810-134934432245": {
+      "record_key": "id:str:732644b7-8839-4c00-a810-134934432245",
+      "internship_id": "732644b7-8839-4c00-a810-134934432245",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:43.805340+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c02d9734-d615-4259-8106-5100b09f6352": {
+      "record_key": "id:str:c02d9734-d615-4259-8106-5100b09f6352",
+      "internship_id": "c02d9734-d615-4259-8106-5100b09f6352",
+      "split": "test",
+      "categories": [
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:47.841890+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:2f956c52-edf6-4b68-99c9-7db4d96de3c0": {
+      "record_key": "id:str:2f956c52-edf6-4b68-99c9-7db4d96de3c0",
+      "internship_id": "2f956c52-edf6-4b68-99c9-7db4d96de3c0",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:53.668090+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:64ffe791-24fc-4b7a-b06b-90a8bc63b978": {
+      "record_key": "id:str:64ffe791-24fc-4b7a-b06b-90a8bc63b978",
+      "internship_id": "64ffe791-24fc-4b7a-b06b-90a8bc63b978",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:24:54.562647+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:21f222bb-e42b-4075-a232-98dfa6d74053": {
+      "record_key": "id:str:21f222bb-e42b-4075-a232-98dfa6d74053",
+      "internship_id": "21f222bb-e42b-4075-a232-98dfa6d74053",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:25:02.238791+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:78f2f6fd-9234-4b7c-a26c-189023b24ca7": {
+      "record_key": "id:str:78f2f6fd-9234-4b7c-a26c-189023b24ca7",
+      "internship_id": "78f2f6fd-9234-4b7c-a26c-189023b24ca7",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:25:28.987102+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:4712ce89-b48c-4c1c-9db2-5b03917f8bb2": {
+      "record_key": "id:str:4712ce89-b48c-4c1c-9db2-5b03917f8bb2",
+      "internship_id": "4712ce89-b48c-4c1c-9db2-5b03917f8bb2",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:25:30.234361+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:f7843e36-e0e4-4531-866f-60aa4149321f": {
+      "record_key": "id:str:f7843e36-e0e4-4531-866f-60aa4149321f",
+      "internship_id": "f7843e36-e0e4-4531-866f-60aa4149321f",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:26:37.104484+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3d71e6c6-0c7a-4c03-b33e-1aa5b68f53e8": {
+      "record_key": "id:str:3d71e6c6-0c7a-4c03-b33e-1aa5b68f53e8",
+      "internship_id": "3d71e6c6-0c7a-4c03-b33e-1aa5b68f53e8",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:26:43.238121+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c97976da-bd27-48d0-88a3-6bfed6a0287c": {
+      "record_key": "id:str:c97976da-bd27-48d0-88a3-6bfed6a0287c",
+      "internship_id": "c97976da-bd27-48d0-88a3-6bfed6a0287c",
+      "split": "test",
+      "categories": [
+        "software_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:26:48.984422+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:ac27249b-0f36-44ff-a07c-513168c4e98b": {
+      "record_key": "id:str:ac27249b-0f36-44ff-a07c-513168c4e98b",
+      "internship_id": "ac27249b-0f36-44ff-a07c-513168c4e98b",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:26:54.444900+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:016fa4b5-f0be-4f7d-9eaa-5a420aa83638": {
+      "record_key": "id:str:016fa4b5-f0be-4f7d-9eaa-5a420aa83638",
+      "internship_id": "016fa4b5-f0be-4f7d-9eaa-5a420aa83638",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:26:59.979289+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:560dca20-ee7d-4406-bef2-be998ced912d": {
+      "record_key": "id:str:560dca20-ee7d-4406-bef2-be998ced912d",
+      "internship_id": "560dca20-ee7d-4406-bef2-be998ced912d",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:31:20.091170+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c5e542fe-ee8a-4e19-9642-374aa9b2fde6": {
+      "record_key": "id:str:c5e542fe-ee8a-4e19-9642-374aa9b2fde6",
+      "internship_id": "c5e542fe-ee8a-4e19-9642-374aa9b2fde6",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:32:25.340506+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:2d6ce459-6d6f-46b1-a335-210684f38086": {
+      "record_key": "id:str:2d6ce459-6d6f-46b1-a335-210684f38086",
+      "internship_id": "2d6ce459-6d6f-46b1-a335-210684f38086",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:32:41.914797+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:8606aed6-677f-4e1d-9f11-6e1a60e1e783": {
+      "record_key": "id:str:8606aed6-677f-4e1d-9f11-6e1a60e1e783",
+      "internship_id": "8606aed6-677f-4e1d-9f11-6e1a60e1e783",
+      "split": "test",
+      "categories": [
+        "electrical_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:33:22.570290+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:8c2db8ba-8874-4c57-8689-34298f844251": {
+      "record_key": "id:str:8c2db8ba-8874-4c57-8689-34298f844251",
+      "internship_id": "8c2db8ba-8874-4c57-8689-34298f844251",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:33:49.480426+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:c6d9ec64-c0ff-463b-bd9c-4a87bc738068": {
+      "record_key": "id:str:c6d9ec64-c0ff-463b-bd9c-4a87bc738068",
+      "internship_id": "c6d9ec64-c0ff-463b-bd9c-4a87bc738068",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:33:54.847149+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:26e816da-9dba-4778-81d4-c9a9d4b0fb1d": {
+      "record_key": "id:str:26e816da-9dba-4778-81d4-c9a9d4b0fb1d",
+      "internship_id": "26e816da-9dba-4778-81d4-c9a9d4b0fb1d",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:33:59.904362+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:9425b93f-c2dd-40f3-8335-c8ee684f4bf8": {
+      "record_key": "id:str:9425b93f-c2dd-40f3-8335-c8ee684f4bf8",
+      "internship_id": "9425b93f-c2dd-40f3-8335-c8ee684f4bf8",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:34:32.261434+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:30b3646a-3712-4b4a-8114-14d2aa538ecd": {
+      "record_key": "id:str:30b3646a-3712-4b4a-8114-14d2aa538ecd",
+      "internship_id": "30b3646a-3712-4b4a-8114-14d2aa538ecd",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "cybersecurity",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "information_technology_systems",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:34:55.390000+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:5fba0cfa-5526-41d4-8d2d-b6095c930c1f": {
+      "record_key": "id:str:5fba0cfa-5526-41d4-8d2d-b6095c930c1f",
+      "internship_id": "5fba0cfa-5526-41d4-8d2d-b6095c930c1f",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:35:15.160363+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:e25e3b00-f4dd-4ad2-8886-c75ae8fb511e": {
+      "record_key": "id:str:e25e3b00-f4dd-4ad2-8886-c75ae8fb511e",
+      "internship_id": "e25e3b00-f4dd-4ad2-8886-c75ae8fb511e",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "cybersecurity",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "information_technology_systems",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:35:41.758544+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:b14e0231-d0b8-4267-b36d-5954003ab300": {
+      "record_key": "id:str:b14e0231-d0b8-4267-b36d-5954003ab300",
+      "internship_id": "b14e0231-d0b8-4267-b36d-5954003ab300",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:35:52.515461+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:78b657c3-9149-493f-b46d-abe43d480e0a": {
+      "record_key": "id:str:78b657c3-9149-493f-b46d-abe43d480e0a",
+      "internship_id": "78b657c3-9149-493f-b46d-abe43d480e0a",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "machine_learning_ai",
+        "data_science_analytics",
+        "cybersecurity",
+        "electrical_engineering",
+        "mechanical_engineering",
+        "biomedical_engineering",
+        "information_technology_systems",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:36:16.499441+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:bf4404e9-f7b4-4efb-82fe-8b3c7a092d4d": {
+      "record_key": "id:str:bf4404e9-f7b4-4efb-82fe-8b3c7a092d4d",
+      "internship_id": "bf4404e9-f7b4-4efb-82fe-8b3c7a092d4d",
+      "split": "test",
+      "categories": [
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:36:34.004252+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:3fc2cdd1-4ad2-454e-bd39-424e1347ddef": {
+      "record_key": "id:str:3fc2cdd1-4ad2-454e-bd39-424e1347ddef",
+      "internship_id": "3fc2cdd1-4ad2-454e-bd39-424e1347ddef",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:36:50.972637+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    },
+    "id:str:89d2a6e2-57e1-47a3-8384-7a80c0ec8d47": {
+      "record_key": "id:str:89d2a6e2-57e1-47a3-8384-7a80c0ec8d47",
+      "internship_id": "89d2a6e2-57e1-47a3-8384-7a80c0ec8d47",
+      "split": "test",
+      "categories": [
+        "software_engineering",
+        "electrical_engineering",
+        "computer_engineering"
+      ],
+      "label_vector": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "verification_status": "verified",
+      "verified_at": "2026-11-25T08:37:15.090624+00:00",
+      "label_schema_version": 2,
+      "computer_engineering_reviewed": true
+    }
+  }
+}

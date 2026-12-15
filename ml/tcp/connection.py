@@ -37,6 +37,7 @@ class ClientConnection:
                 self._reader,
                 max_size=self._config.max_request_size,
                 timeout=self._config.read_timeout,
+                allow_idle=True,
             )
         )
         shutdown = asyncio.create_task(self._shutdown_requested.wait())

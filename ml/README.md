@@ -1,9 +1,17 @@
 # ML classification service
 
-This package runs the frozen production Logistic Regression classifier and a
-localhost-only asyncio TCP server. It uses the repository-wide Python 3.12
-environment and shared logger. It does not require Discord services, a database,
-the academic repository, or a separate ML environment.
+This package runs the production Logistic Regression classifier, its continuous
+learning subsystem, and a localhost-only asyncio TCP server. It uses the
+repository-wide Python 3.12 environment and shared logger. It does not require
+Discord services, a database, the academic repository, or a separate ML
+environment.
+
+Continuous learning defaults to disabled. See
+[`docs/continuous_learning.md`](docs/continuous_learning.md) and the completed
+[`docs/frontend_learning_api.md`](docs/frontend_learning_api.md) handoff.
+Candidate retraining uses the original academic full-batch Logistic Regression
+learner; its provenance and parity results are in
+[`docs/custom_logistic_learner.md`](docs/custom_logistic_learner.md).
 
 ## Start and stop
 
@@ -80,8 +88,9 @@ Successful response:
 ```
 
 Statuses are `classified`, `no_categories`, and
-`zero_feature_abstention`. Categories retain canonical model order. Responses
-exclude scores, thresholds, roles, and original metadata. Batches are atomic:
+`zero_feature_abstention`. Categories retain canonical model order. Valid
+inference adds model version, probabilities and decision-boundary uncertainty;
+abstentions carry an explicit learning marker without fabricated scores. Batches are atomic:
 an invalid record rejects the entire batch and reports its zero-based
 `recordIndex`. Empty arrays are valid. Ordering, duplicates, and duplicate IDs
 are preserved.
@@ -132,7 +141,35 @@ persistent connection. Framing failures close only the affected connection.
 
 ## Configuration
 
-Configuration is read during startup. Only loopback bind addresses are accepted.
+Configuration is read during startup. The service and continuous-learning CLI
+automatically load `ml/.env`, resolving it from the ML package location rather
+than the current working directory. Copy values from `ml/.env.example` as
+needed; standard dotenv syntax is supported. A missing file is allowed.
+
+Resolution order is:
+
+1. Environment variables already supplied by the shell, container, or process
+   manager.
+2. Values in `ml/.env`.
+3. Application defaults listed below and in `ml/.env.example`.
+
+The dotenv loader never replaces existing process environment variables, so a
+production process manager can override any local value. Configuration is read
+when an entry point starts; restart the ML service or rerun the CLI for changes
+to take effect.
+
+Set `ML_LEARNING_MANAGEMENT_TOKEN` in `ml/.env` to the same shared secret used
+by the Discord frontend. Leave it empty to disable management authorization.
+For state-changing CLI commands, separately supply a matching
+`ML_LEARNING_CLI_TOKEN` in the process environment or local file. Tokens are
+never included in configuration representations or logs.
+
+`ML_LEARNING_ENABLED` is only the initial value used when no learning state
+exists. Once `ml/runtime/learning/state.json` (or the configured state path)
+exists, its persisted `enabled` value remains authoritative. Changing the
+environment variable cannot silently re-enable or disable persisted learning.
+
+Only loopback bind addresses are accepted.
 
 | Environment variable | Default | Purpose |
 |---|---:|---|
@@ -143,12 +180,16 @@ Configuration is read during startup. Only loopback bind addresses are accepted.
 | `ML_MAX_BATCH_SIZE` | `10000` | Maximum internships per request |
 | `ML_MAX_CONNECTIONS` | `32` | Concurrent persistent connections |
 | `ML_MAX_INFERENCE_OPERATIONS` | `1` | Concurrent model inference workers |
-| `ML_READ_TIMEOUT` | `30` | Header/payload read timeout seconds |
+| `ML_READ_TIMEOUT` | `30` | In-progress frame read timeout seconds (idle connections do not expire) |
 | `ML_WRITE_TIMEOUT` | `30` | Response write timeout seconds |
 | `ML_REQUEST_TIMEOUT` | `120` | Handler processing timeout seconds |
 | `ML_SHUTDOWN_TIMEOUT` | `10` | Graceful shutdown/inference wait seconds |
 | `ML_MODEL_BUNDLE` | packaged bundle | Explicit model bundle path |
 | `ML_VECTORIZER` | packaged vectorizer | Explicit vectorizer path |
+
+All continuous-learning, storage, promotion, retention, feedback, and
+authentication variables are documented with their defaults in
+[`ml/.env.example`](.env.example).
 
 Scientific parameters, categories, thresholds, and learned state cannot be
 configured. Inference uses one fixed worker by default. A timed-out request

@@ -1,11 +1,15 @@
 import asyncio
+from pathlib import Path
 import struct
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 
 from ml.classification.contracts import InternshipRecord
 from ml.config.settings import ServiceConfig
 from ml.main import create_classification_service, create_router
+from ml.learning.config import LearningConfig
+from ml.learning.service import LearningService
 from ml.tcp.framing import frame_payload, read_frame
 from ml.tcp.protocol import decode_message, encode_message
 from ml.tcp.server import TCPServer
@@ -85,6 +89,17 @@ class TCPServerTests(unittest.IsolatedAsyncioTestCase):
             decode_message(await read_frame(reader, max_size=4096, timeout=1)),
         ]
         self.assertEqual([response["data"] for response in responses], [first, second])
+        await self.close_client(writer)
+
+    async def test_idle_persistent_connection_does_not_expire(self):
+        server = await self.start(read_timeout=0.03)
+        reader, writer = await self.connect(server)
+        await asyncio.sleep(0.1)
+        response = await self.request(reader, writer, {"tag": "after-idle", "data": 1})
+        self.assertTrue(response["success"])
+        await asyncio.sleep(0.1)
+        response = await self.request(reader, writer, {"tag": "after-idle-again", "data": 2})
+        self.assertEqual(response["data"]["data"], 2)
         await self.close_client(writer)
 
     async def test_fragmented_message(self):
@@ -214,14 +229,22 @@ class ProductionTCPIntegrationTests(unittest.IsolatedAsyncioTestCase):
             direct = service.classify_batch(
                 tuple(InternshipRecord(**record) for record in records)
             )
-            expected = [
-                {
+            expected = []
+            for result in direct:
+                prediction = result.prediction
+                item = {
                     "id": result.id,
-                    "status": result.prediction.status.value,
-                    "categories": list(result.prediction.selected_categories),
+                    "status": prediction.status.value,
+                    "categories": list(prediction.selected_categories),
+                    "modelVersion": result.model_version,
                 }
-                for result in direct
-            ]
+                if prediction.zero_feature_abstention:
+                    item["learningMetadata"] = {"zeroFeatureAbstention": True}
+                else:
+                    item["probabilities"] = dict(zip(prediction.categories, prediction.scores, strict=True))
+                    item["uncertainty"] = dict(zip(prediction.categories, prediction.uncertainties, strict=True))
+                    item["overallUncertainty"] = prediction.overall_uncertainty
+                expected.append(item)
             self.assertEqual(response, {"tag": "internship", "success": True, "data": expected})
 
             for tag, code in (("training", "NOT_IMPLEMENTED"), ("unknown", "UNKNOWN_TAG")):
@@ -241,6 +264,35 @@ class ProductionTCPIntegrationTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await server.stop()
             self.assertEqual(await executor.close(2), 0)
+
+    async def test_learning_operations_use_existing_persistent_tcp_protocol(self):
+        config = ServiceConfig(port=0, read_timeout=1, write_timeout=1, request_timeout=10, shutdown_timeout=2)
+        service = create_classification_service(config)
+        source = Path(__file__).parents[1] / "learning" / "data"
+        with TemporaryDirectory(dir=Path(__file__).parent) as directory:
+            learning = LearningService(LearningConfig(
+                state_directory=Path(directory), source_data_directory=source,
+                management_token="secret",
+            ))
+            router, executor = create_router(service, config, learning=learning)
+            server = TCPServer(router, config, Mock())
+            await server.start()
+            try:
+                reader, writer = await asyncio.open_connection(*server.address)
+                for request, expected in (
+                    ({"tag": "learning_status", "data": {}}, False),
+                    ({"tag": "learning_enable", "data": {"authorization": "secret"}}, True),
+                    ({"tag": "learning_status", "data": {}}, True),
+                ):
+                    writer.write(frame_payload(encode_message(request), max_size=config.max_request_size))
+                    await writer.drain()
+                    response = decode_message(await read_frame(reader, max_size=config.max_response_size, timeout=2))
+                    self.assertTrue(response["success"])
+                    self.assertEqual(response["data"]["enabled"], expected)
+                writer.close(); await writer.wait_closed()
+            finally:
+                await server.stop()
+                self.assertEqual(await executor.close(2), 0)
 
 
 if __name__ == "__main__":

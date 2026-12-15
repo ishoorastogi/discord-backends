@@ -53,15 +53,25 @@ class InternshipHandler:
             )
         records = tuple(self._record(value, index) for index, value in enumerate(data))
         results = await self._executor.run(lambda: self._service.classify_batch(records))
+        serialized = []
+        for result in results:
+            prediction = result.prediction
+            item = {
+                "id": result.id,
+                "status": prediction.status.value,
+                "categories": list(prediction.selected_categories),
+                "modelVersion": result.model_version,
+            }
+            if prediction.zero_feature_abstention:
+                item["learningMetadata"] = {"zeroFeatureAbstention": True}
+            else:
+                uncertainties = prediction.uncertainties
+                item["probabilities"] = dict(zip(prediction.categories, prediction.scores, strict=True))
+                item["uncertainty"] = dict(zip(prediction.categories, uncertainties, strict=True))
+                item["overallUncertainty"] = prediction.overall_uncertainty
+            serialized.append(item)
         return {
             "tag": "internship",
             "success": True,
-            "data": [
-                {
-                    "id": result.id,
-                    "status": result.prediction.status.value,
-                    "categories": list(result.prediction.selected_categories),
-                }
-                for result in results
-            ],
+            "data": serialized,
         }

@@ -3,6 +3,7 @@ name = "discord-ml-service"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "python-dotenv>=1.0,<2.0",
     "numpy>=1.23",
     "scipy==1.18.1",
     "scikit-learn==1.9.1",

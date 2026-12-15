@@ -27,14 +27,16 @@ def frame_payload(payload: bytes, *, max_size: int) -> bytes:
 async def _read_exactly(
     reader: asyncio.StreamReader,
     size: int,
-    timeout: float,
+    timeout: float | None,
+    *,
+    clean_close: bool = False,
 ) -> bytes:
     try:
         return await asyncio.wait_for(reader.readexactly(size), timeout=timeout)
     except TimeoutError as error:
         raise FrameError("REQUEST_TIMEOUT", "Timed out while reading request.") from error
     except asyncio.IncompleteReadError as error:
-        if not error.partial and size == HEADER_SIZE:
+        if not error.partial and (size == HEADER_SIZE or clean_close):
             raise ConnectionClosed from error
         raise FrameError("INVALID_FRAMING", "Connection ended during a framed message.") from error
 
@@ -44,8 +46,13 @@ async def read_frame(
     *,
     max_size: int,
     timeout: float,
+    allow_idle: bool = False,
 ) -> bytes:
-    header = await _read_exactly(reader, HEADER_SIZE, timeout)
+    if allow_idle:
+        first_byte = await _read_exactly(reader, 1, None, clean_close=True)
+        header = first_byte + await _read_exactly(reader, HEADER_SIZE - 1, timeout)
+    else:
+        header = await _read_exactly(reader, HEADER_SIZE, timeout)
     (length,) = struct.unpack(">I", header)
     if length == 0:
         raise FrameError("INVALID_FRAMING", "Payload length must be positive.")
